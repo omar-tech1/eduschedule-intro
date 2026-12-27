@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EduSchedule">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3fdc86"/><stop offset=".5" stop-color="#a9d97a"/><stop offset="1" stop-color="#e8c46a"/>
+  </linearGradient></defs>
+  <rect width="64" height="64" rx="14.4" fill="url(#g)"/>
+  <path d="M18 14h30v8H26v6h18v8H26v6h22v8H18z" fill="#0b0d12"/>
+</svg>
