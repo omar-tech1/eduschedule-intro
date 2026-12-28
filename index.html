@@ -112,7 +112,9 @@ h1{font-family:var(--display);font-weight:800;margin:0;line-height:.94;letter-sp
 /* ---------- stage ---------- */
 .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;
  width:100%;max-width:1440px;margin-inline:auto;
- padding:calc(var(--u) * 20) calc(var(--u) * 62);gap:0}
+ padding:calc(var(--u) * 20) calc(var(--u) * 62) calc(var(--u) * 26);gap:0}
+.poster{display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:100%;flex:1 1 auto;min-height:0}
 
 .kicker-row{display:flex;align-items:center;gap:calc(var(--u) * 23)}
 .kicker-row i{display:block;width:calc(var(--u) * 100);height:1px}
@@ -168,6 +170,36 @@ h1.en{font-size:calc(var(--u) * 143);letter-spacing:-.022em}
 .btn svg{width:1.05em;height:1.05em}
 .cta{margin-top:calc(var(--u) * 16)}
 
+/* ---------- credit signature ---------- */
+.credit{display:inline-flex;align-items:center;gap:calc(var(--u) * 10);flex:0 0 auto;
+ direction:ltr;text-decoration:none;font-family:var(--display);font-weight:700;
+ font-size:max(11px,calc(var(--u) * 21));line-height:1.15;letter-spacing:.004em;
+ color:#dfe3d8;padding:calc(var(--u) * 5) calc(var(--u) * 12);border-radius:999px;
+ margin-top:calc(var(--u) * 12);
+ transition:color .38s var(--ease),background-color .38s var(--ease)}
+.credit .by{font-size:.84em;font-weight:700;color:rgba(244,245,240,.44);
+ letter-spacing:.03em;transition:color .38s var(--ease)}
+.credit .who{position:relative;color:#e4e8dc;transition:color .38s var(--ease)}
+.credit .who::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--u) * -3);
+ height:1px;border-radius:1px;opacity:.9;
+ background:linear-gradient(90deg,var(--g2),var(--g1));
+ transform:scaleX(0);transform-origin:left center;
+ transition:transform .42s var(--ease)}
+.credit .hwrap{display:inline-flex;align-items:center;justify-content:center;
+ animation:beat 3.8s ease-in-out infinite}
+.credit .hrt{width:1.02em;height:1.02em;display:block;overflow:visible;
+ filter:drop-shadow(0 0 7px rgba(232,196,106,.22));
+ transition:transform .42s var(--ease),filter .42s var(--ease)}
+.credit:hover{color:#f6f8f0;background-color:rgba(255,255,255,.045)}
+.credit:hover .by,.credit:focus-visible .by{color:rgba(244,245,240,.72)}
+.credit:hover .who,.credit:focus-visible .who{color:#ffffff}
+.credit:hover .who::after,.credit:focus-visible .who::after{transform:scaleX(1)}
+.credit:hover .hrt,.credit:focus-visible .hrt{transform:scale(1.16);
+ filter:drop-shadow(0 0 10px rgba(232,196,106,.5))}
+.credit:focus-visible{outline:2px solid rgba(244,245,240,.72);outline-offset:calc(var(--u) * 6)}
+@keyframes beat{0%,70%,100%{transform:scale(1)}77%{transform:scale(1.13)}
+ 84%{transform:scale(1.01)}91%{transform:scale(1.06)}}
+
 /* ---------- entrance (cards replace bare circles) ---------- */
 .stage.enter .card{opacity:0;transform:translateY(16px);animation:rise 1s var(--ease) forwards;
  animation-delay:var(--d)}
@@ -175,10 +207,13 @@ h1.en{font-size:calc(var(--u) * 143);letter-spacing:-.022em}
  animation-delay:1.14s}
 .stage.enter .kicker-row i{opacity:0;animation:rise .9s var(--ease) forwards;animation-delay:.08s}
 .stage.enter .cta{animation-delay:1.7s}
+.stage.enter .credit{opacity:0;transform:translateY(7px);
+ animation:rise .9s var(--ease) forwards;animation-delay:1.95s}
 
 @media (prefers-reduced-motion:reduce){
- .stage.enter .card,.stage.enter .divider,.stage.enter .kicker-row i
+ .stage.enter .card,.stage.enter .divider,.stage.enter .kicker-row i,.stage.enter .credit
   {animation:none;opacity:1;transform:none}
+ .credit .hwrap{animation:none}
  .blob.tl,.blob.br,.dots{animation:none}}
 
 
@@ -218,6 +253,9 @@ h1.en{font-size:calc(var(--u) * 143);letter-spacing:-.022em}
  .row.sups .card .ring circle{stroke-width:4}
  .row.sups .card .pname{font-size:calc(var(--u) * 14)}
  .divider{width:100%;margin-top:calc(var(--u) * 14)}
+ .credit{font-size:max(11px,calc(var(--u) * 15));gap:calc(var(--u) * 8);
+  margin-top:calc(var(--u) * 8);padding:calc(var(--u) * 5) calc(var(--u) * 10)}
+ .stage{padding-bottom:calc(var(--u) * 26)}
 }
 @media (max-width:520px){.dots{display:none}}
 
@@ -243,6 +281,12 @@ html.theme-light .frame.empty .inner{background:radial-gradient(120% 120% at 50%
  border:1px solid rgba(20,30,15,.12)}
 html.theme-light .plus{color:rgba(20,30,15,.32)}
 html.theme-light .btn{box-shadow:0 16px 44px rgba(63,180,120,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+html.theme-light .credit .by{color:rgba(20,30,15,.42)}
+html.theme-light .credit .who{color:#222a19}
+html.theme-light .credit:hover{background-color:rgba(20,30,15,.05)}
+html.theme-light .credit:hover .by,html.theme-light .credit:focus-visible .by{color:rgba(20,30,15,.66)}
+html.theme-light .credit:hover .who,html.theme-light .credit:focus-visible .who{color:#0b1005}
+html.theme-light .credit:focus-visible{outline-color:rgba(20,30,15,.6)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -252,6 +296,7 @@ html.theme-light .btn{box-shadow:0 16px 44px rgba(63,180,120,.22),inset 0 1px 0 
 
 <div class="deco"><div class="blob tl"></div><div class="blob br"></div><div class="dots"></div></div>
 <main class="stage" id="stage">
+ <div class="poster">
   <div class="kicker-row"><i></i><p class="kicker">مشروع التخرج 2026</p><i></i></div>
   <div class="head">
     <div class="titlewrap"><h1 class="en"><span class="tline">EduSchedule</span></h1></div>
@@ -265,6 +310,8 @@ html.theme-light .btn{box-shadow:0 16px 44px rgba(63,180,120,.22),inset 0 1px 0 
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
   </button></div>
+ </div>
+ <a class="credit" href="https://omar-tech1.github.io/my-portfolio/" target="_blank" rel="noopener"><span class="by">by</span><span class="who">Omar Mohamed</span><span class="hwrap"><svg class="hrt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="hrtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fdc86"/><stop offset=".55" stop-color="#a9d97a"/><stop offset="1" stop-color="#e8c46a"/></linearGradient></defs><path fill="url(#hrtG)" d="M12 20.6c-.35 0-.7-.13-.96-.38C6.9 16.2 4 13.4 4 9.95 4 7.24 6.06 5.2 8.72 5.2c1.5 0 2.9.68 3.78 1.8.88-1.12 2.28-1.8 3.78-1.8 2.66 0 4.72 2.04 4.72 4.75 0 3.45-2.9 6.25-7.04 10.27-.26.25-.61.38-.96.38z"/></svg></span></a>
 </main>
 
 <div class="bar" aria-hidden="true"><span></span></div>
