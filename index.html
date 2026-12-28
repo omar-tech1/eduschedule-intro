@@ -65,7 +65,7 @@ h1{font-family:var(--display);font-weight:800;margin:0;line-height:.94;letter-sp
 
 .bar{position:fixed;inset:auto 0 0 0;height:2px;background:rgba(255,255,255,.06);z-index:4}
 .bar span{display:block;height:100%;width:100%;transform-origin:right center;transform:scaleX(0);
- background:linear-gradient(90deg,var(--g2),var(--g1));animation:fill 15000ms linear forwards}
+ background:linear-gradient(90deg,var(--g2),var(--g1));animation:fill 10000ms linear forwards}
 @keyframes fill{to{transform:scaleX(1)}}
 .stage.out ~ .bar span{animation-play-state:paused}
 
@@ -269,7 +269,7 @@ html.theme-light .btn{box-shadow:0 16px 44px rgba(63,180,120,.22),inset 0 1px 0 
 
 <div class="bar" aria-hidden="true"><span></span></div>
 <script>
-const CONFIG = { target: "https://omar-tech1.github.io/EduSchedule/", holdMs: 15000, fadeMs: 620 };
+const CONFIG = { target: "https://omar-tech1.github.io/EduSchedule/", holdMs: 10000, fadeMs: 620 };
 (function(){
   const stage=document.getElementById('stage'), go=document.getElementById('go'),
         bar=document.querySelector('.bar span'),
