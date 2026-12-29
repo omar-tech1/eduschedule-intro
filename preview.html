@@ -48,16 +48,29 @@ html:not(.theme-dark){
   height:100% !important; min-height:0 !important; justify-content:center !important;
   padding:clamp(14px,2.2vh,26px) clamp(24px,7vw,96px) clamp(16px,2.6vh,40px) 24px !important;
 }
-#root .page-credit{ flex:0 0 auto !important; margin:0 !important; padding:10px 0 14px !important; }
+#root .page-credit, #root .page-credit .app-credit, #root .page-credit .app-credit-link{
+  background:transparent !important; box-shadow:none !important; border:0 !important; backdrop-filter:none !important;
+}
+#root .page-credit{ flex:0 0 auto !important; margin:0 !important; padding:26px 0 30px !important; }
+html.theme-dark #root .page-credit, html.theme-dark #root .page-credit .app-credit-link{ color:rgba(255,255,255,.62) !important; }
+html:not(.theme-dark) #root .page-credit, html:not(.theme-dark) #root .page-credit .app-credit-link{ color:rgba(15,25,19,.48) !important; }
 
 /* headline: heavier, with room to breathe */
-#root .welcome-screen.welcome-v3 .welcome-intro{ margin-top:clamp(18px,4.2vh,56px) !important; }
+#root .welcome-screen.welcome-v3 .welcome-intro{
+  margin-top:clamp(18px,4.2vh,56px) !important;
+  width:437px !important; max-width:100% !important;
+}
 #root .welcome-screen.welcome-v3 .welcome-intro h1{
   font-family:"Alexandria","Cairo",sans-serif !important;
-  font-size:clamp(26px,4.5vh,41px) !important; font-weight:900 !important; line-height:1.24 !important; letter-spacing:0 !important;
+  font-size:clamp(25px,4.3vh,39px) !important; font-weight:900 !important; line-height:1.34 !important; letter-spacing:0 !important; max-width:none !important;
+}
+/* the gradient text is painted with background-clip:text, so the element's own box is the
+   paint area: give the inline run padding so no descender falls outside it */
+#root .welcome-screen.welcome-v3 .welcome-intro h1 em{
+  padding:.08em .05em .18em !important; -webkit-box-decoration-break:clone !important; box-decoration-break:clone !important;
 }
 #root .welcome-screen.welcome-v3 .welcome-intro p{
-  font-size:clamp(12px,1.85vh,15px) !important; font-weight:400 !important; line-height:2 !important; max-width:470px !important;
+  font-size:clamp(13px,2.05vh,16.5px) !important; font-weight:400 !important; line-height:1.95 !important; max-width:500px !important;
 }
 
 /* cards: liquid-glass pane, filled round badge on top, centred stack, arrow on its own line */
@@ -109,7 +122,7 @@ html:not(.theme-dark) #root .welcome-screen.welcome-v3 .entry-card-admin{ --acc:
 }
 #root .welcome-screen.welcome-v3 .entry-card small,
 #root .welcome-screen.welcome-v3 .entry-card-student small{
-  font-size:clamp(11px,1.5vh,13.5px) !important; font-weight:400 !important; line-height:1.85 !important; letter-spacing:0 !important;
+  font-size:clamp(12px,1.65vh,14.5px) !important; font-weight:400 !important; line-height:1.8 !important; letter-spacing:0 !important;
   margin-top:clamp(6px,1.2vh,12px) !important; padding:0 4px !important;
 }
 #root .welcome-screen.welcome-v3 .entry-arrow,
@@ -149,16 +162,16 @@ html:not(.theme-dark) #root .welcome-screen.welcome-v3 .welcome-stats{
 @media (max-width:760px){
   /* one theme only on phones: the toggle goes away and the page stays dark */
   #root .welcome-screen.welcome-v3 .theme-toggle{ display:none !important; }
-  html, body{ height:100% !important; overflow:hidden !important; }
-  #root:has(> .welcome-screen){ height:100dvh !important; min-height:0 !important; display:flex !important; flex-direction:column !important; overflow:hidden !important; }
-  #root .welcome-screen.welcome-v3{ flex:1 1 auto !important; height:auto !important; min-height:0 !important; overflow:hidden !important; }
+  html, body{ height:auto !important; overflow:visible !important; }
+  #root:has(> .welcome-screen){ height:auto !important; min-height:100dvh !important; display:flex !important; flex-direction:column !important; overflow:visible !important; }
+  #root .welcome-screen.welcome-v3{ flex:0 0 auto !important; height:100dvh !important; min-height:0 !important; overflow:hidden !important; }
   #root .welcome-screen.welcome-v3 .welcome-panel{
     min-height:0 !important; height:100% !important; padding:10px 14px 30px !important;
     justify-content:center !important; gap:0 !important; overflow:hidden !important;
   }
   #root .page-credit{
-    height:auto !important; margin-top:-28px !important; flex:0 0 auto !important;
-    padding:0 0 6px !important; position:relative !important; z-index:6 !important; background:transparent !important;
+    height:auto !important; margin:0 !important; flex:0 0 auto !important;
+    padding:20px 0 26px !important; position:relative !important; z-index:6 !important; background:transparent !important;
   }
 
   #root .welcome-screen.welcome-v3 .welcome-brand img{ width:clamp(24px,4.2vh,32px) !important; height:clamp(24px,4.2vh,32px) !important; border-radius:10px !important; }
@@ -183,7 +196,7 @@ html:not(.theme-dark) #root .welcome-screen.welcome-v3 .welcome-stats{
     font-size:clamp(17px,4.2vh,26px) !important; line-height:1.3 !important; margin-top:clamp(5px,1.3vh,11px) !important; letter-spacing:0 !important;
   }
   #root .welcome-screen.welcome-v3 .welcome-intro p{
-    font-size:clamp(10px,1.95vh,13px) !important; line-height:1.72 !important;
+    font-size:clamp(11px,2.15vh,14px) !important; line-height:1.75 !important;
     margin-top:clamp(4px,1.1vh,9px) !important; max-width:100% !important;
   }
 
@@ -204,7 +217,7 @@ html:not(.theme-dark) #root .welcome-screen.welcome-v3 .welcome-stats{
   #root .welcome-screen.welcome-v3 .entry-card strong{ font-size:clamp(12.5px,2.25vh,16px) !important; line-height:1.35 !important; letter-spacing:0 !important; }
   #root .welcome-screen.welcome-v3 .entry-card small,
   #root .welcome-screen.welcome-v3 .entry-card-student small{
-    font-size:clamp(9px,1.8vh,11.5px) !important; line-height:1.6 !important; margin-top:clamp(4px,1vh,8px) !important; padding:0 !important;
+    font-size:clamp(10px,1.95vh,12.5px) !important; line-height:1.6 !important; margin-top:clamp(4px,1vh,8px) !important; padding:0 !important;
   }
   #root .welcome-screen.welcome-v3 .entry-arrow,
   #root .welcome-screen.welcome-v3 .entry-card:not(.entry-card-student) .entry-arrow{
