@@ -65,7 +65,7 @@ h1{font-family:var(--display);font-weight:800;margin:0;line-height:.94;letter-sp
 
 .bar{position:fixed;inset:auto 0 0 0;height:2px;background:rgba(255,255,255,.06);z-index:4}
 .bar span{display:block;height:100%;width:100%;transform-origin:right center;transform:scaleX(0);
- background:linear-gradient(90deg,var(--g2),var(--g1));animation:fill 10000ms linear forwards}
+ background:linear-gradient(90deg,var(--g2),var(--g1));animation:fill var(--hold,10000ms) linear forwards}
 @keyframes fill{to{transform:scaleX(1)}}
 .stage.out ~ .bar span{animation-play-state:paused}
 
@@ -287,8 +287,16 @@ html.theme-light .credit:hover{background-color:rgba(20,30,15,.05)}
 html.theme-light .credit:hover .by,html.theme-light .credit:focus-visible .by{color:rgba(20,30,15,.66)}
 html.theme-light .credit:hover .who,html.theme-light .credit:focus-visible .who{color:#0b1005}
 html.theme-light .credit:focus-visible{outline-color:rgba(20,30,15,.6)}
+
+/* ---------- app handoff: the live app loads underneath the intro ---------- */
+.app-frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;
+ background:var(--bg);z-index:1;opacity:0;pointer-events:none;
+ transition:opacity .62s cubic-bezier(.4,0,.2,1)}
+.app-frame.live{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion: reduce){ .app-frame{transition-duration:.2s} }
 </style></head>
 <body>
+<iframe class="app-frame" id="app" title="EduSchedule — بوابة الطالب"></iframe>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
   <stop offset="0" stop-color="#3fdc86"/><stop offset=".55" stop-color="#a9d97a"/>
@@ -316,20 +324,46 @@ html.theme-light .credit:focus-visible{outline-color:rgba(20,30,15,.6)}
 
 <div class="bar" aria-hidden="true"><span></span></div>
 <script>
+/* One place for the timing: holdMs is how long the intro plays before the app
+   takes over, and it also drives the progress bar (--hold). fadeMs is the
+   cross-fade length. Nothing else in the file hardcodes either number. */
 const CONFIG = { target: "https://omar-tech1.github.io/EduSchedule/", holdMs: 10000, fadeMs: 620 };
 (function(){
-  const stage=document.getElementById('stage'), go=document.getElementById('go'),
-        bar=document.querySelector('.bar span'),
+  const root=document.documentElement, stage=document.getElementById('stage'), go=document.getElementById('go'),
+        bar=document.querySelector('.bar span'), frame=document.getElementById('app'),
         reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let timer=null, done=false;
-  function reveal(instant){ if(done) return; done=true; clearTimeout(timer); stage.classList.add('out');
-    setTimeout(()=>location.replace(CONFIG.target), instant?260:(reduced?200:CONFIG.fadeMs)); }
-  function start(){ done=false; stage.classList.remove('out','enter'); bar.style.animation='none';
-    void stage.offsetWidth; bar.style.animation=''; stage.classList.add('enter');
-    clearTimeout(timer); timer=setTimeout(reveal, CONFIG.holdMs); }
-  go.addEventListener('click',()=>reveal(true));
-  addEventListener('keydown',e=>{ if(e.key==='Escape') reveal(true); });
-  addEventListener('pageshow',e=>{ if(e.persisted) start(); });
+  let timer=null, done=false, ready=false;
+  root.style.setProperty('--hold', CONFIG.holdMs + 'ms');
+  frame.addEventListener('load', function(){ if(frame.src && frame.src.indexOf('about:blank') !== 0) ready = true; });
+
+  /* fade the intro out over the app that is already loaded underneath it */
+  function handoff(instant){
+    if(done) return; done=true; clearTimeout(timer);
+    frame.classList.add('live');
+    stage.classList.add('out');
+    function finish(){
+      stage.remove();
+      const b=document.querySelector('.bar'); if(b) b.remove();
+      const d=document.querySelector('.deco'); if(d) d.remove();
+    }
+    setTimeout(function(){
+      if(ready){ finish(); return; }
+      /* the app has not finished loading yet: give it a moment, then fall back to the old jump */
+      setTimeout(function(){ if(ready) finish(); else location.replace(CONFIG.target); }, 1200);
+    }, instant ? 300 : (reduced ? 240 : CONFIG.fadeMs + 60));
+  }
+
+  function start(){
+    done=false; stage.classList.remove('out','enter'); frame.classList.remove('live');
+    if(!frame.getAttribute('src')) frame.src = CONFIG.target;   /* preload during the hold */
+    bar.style.animation='none'; void stage.offsetWidth; bar.style.animation='';
+    stage.classList.add('enter');
+    clearTimeout(timer); timer=setTimeout(handoff, CONFIG.holdMs);
+  }
+
+  go.addEventListener('click', function(){ handoff(true); });
+  addEventListener('keydown', function(e){ if(e.key === 'Escape') handoff(true); });
+  addEventListener('pageshow', function(e){ if(e.persisted && document.getElementById('stage')) start(); });
   start();
 })();
 </script>
