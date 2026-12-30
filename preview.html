@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EduSchedule — معاينة التصميم</title>
-<link rel="stylesheet" href="https://omar-tech1.github.io/EduSchedule/static/css/main.51d8e403.css" />
+<link rel="stylesheet" href="https://omar-tech1.github.io/EduSchedule/static/css/main.0f918d38.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap" />
@@ -282,7 +282,10 @@
 #root .welcome-screen.welcome-v3:has(.welcome-login),
 #root .welcome-screen.welcome-v3:has(select),
 #root .welcome-screen.welcome-v3:has(table){
-  height:auto !important; min-height:100dvh !important; overflow:visible !important;
+  height:auto !important; min-height:100dvh !important;
+  /* vertical must stay visible so the panel can grow past the viewport; horizontal is
+     clipped because one inner element overhangs by 6px and lets the page slide sideways */
+  overflow-y:visible !important; overflow-x:clip !important;
 }
 #root .welcome-screen.welcome-v3:has(.welcome-login) .welcome-panel,
 #root .welcome-screen.welcome-v3:has(select) .welcome-panel,
