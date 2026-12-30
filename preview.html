@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EduSchedule — معاينة التصميم</title>
-<link rel="stylesheet" href="https://omar-tech1.github.io/EduSchedule/static/css/main.6a52381f.css" />
+<link rel="stylesheet" href="https://omar-tech1.github.io/EduSchedule/static/css/main.51d8e403.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap" />
@@ -263,6 +263,36 @@
 }
 #root .page-credit .app-credit-by{ color: rgba(255,255,255,.55) !important; }
 #root .page-credit .app-credit-name{ color: #ffffff !important; }
+
+/* copyright sits with the by-line, quieter than the name */
+#root .page-credit .app-credit{ display:flex !important; align-items:center !important; justify-content:center !important; gap:14px !important; flex-wrap:wrap !important; }
+#root .page-credit .app-credit-copy{
+  color: rgba(255,255,255,.52) !important;
+  font-size: 12.5px !important; font-weight: 400 !important; letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+@media (max-width:520px){
+  #root .page-credit .app-credit-copy{ font-size: 11px !important; white-space: normal !important; text-align:center !important; }
+}
+
+/* entry screen is one viewport tall; once the admin login or the student portal is
+   open the screen must grow instead of clipping, or the submit button ends up under
+   the credit bar. Keyed on what is actually rendered, since the entry cards stay in
+   the DOM (hidden) behind the panel. */
+#root .welcome-screen.welcome-v3:has(.welcome-login),
+#root .welcome-screen.welcome-v3:has(select),
+#root .welcome-screen.welcome-v3:has(table){
+  height:auto !important; min-height:100dvh !important; overflow:visible !important;
+}
+#root .welcome-screen.welcome-v3:has(.welcome-login) .welcome-panel,
+#root .welcome-screen.welcome-v3:has(select) .welcome-panel,
+#root .welcome-screen.welcome-v3:has(table) .welcome-panel{
+  height:auto !important; min-height:0 !important; overflow:visible !important;
+  padding-bottom:40px !important;
+}
+#root .welcome-screen.welcome-v3:has(.welcome-login) .welcome-login{
+  max-height:none !important; overflow:visible !important;
+}
 </style>
 </head>
 <body>
