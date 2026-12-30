@@ -243,6 +243,26 @@ html:not(.theme-dark) #root .welcome-screen.welcome-v3 .welcome-stats{
   width:100% !important; height:100% !important; display:block !important;
   border-radius:50% !important; object-fit:cover !important;
 }
+
+/* credit sits below the fold in its own dark grey band: the wordmark and the heart
+   must read against it in both themes and over the photo, so the band is dark
+   whatever the page theme is. */
+#root .page-credit{
+  background: #16191a !important;
+  padding: 20px 0 24px !important;
+  border-top: 1px solid rgba(255,255,255,.06) !important;
+}
+html.theme-dark #root .page-credit{ background: #101413 !important; }
+#root .page-credit .app-credit,
+#root .page-credit .app-credit-link,
+html.theme-dark #root .page-credit,
+html.theme-dark #root .page-credit .app-credit-link,
+html:not(.theme-dark) #root .page-credit,
+html:not(.theme-dark) #root .page-credit .app-credit-link{
+  color: rgba(255,255,255,.92) !important;
+}
+#root .page-credit .app-credit-by{ color: rgba(255,255,255,.55) !important; }
+#root .page-credit .app-credit-name{ color: #ffffff !important; }
 </style>
 </head>
 <body>
