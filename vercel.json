@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "https://eduschedule-app.vercel.app", "permanent": false }
+  ]
+}
